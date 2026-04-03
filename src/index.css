@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-abyss: #020203;
+  --color-obsidian: #08080A;
+  --color-onyx: #0F0F12;
+  --color-slate: #16161D;
+  --color-ghost: #7A7A95;
+  --color-pearl: #F0F0F5;
+  --color-pure: #FFFFFF;
+
+  --color-neon-cyan: #00F0FF;
+  --color-neon-magenta: #FF006E;
+  --color-neon-lime: #39FF14;
+  --color-neon-amber: #FFB800;
+  --color-neon-violet: #8B5CF6;
+
+  --font-archivo: "Archivo Black", sans-serif;
+  --font-syne: "Syne", sans-serif;
+  --font-jakarta: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --shadow-neon-cyan-subtle: 0 0 15px rgba(0, 240, 255, 0.1);
+  --shadow-neon-cyan-medium: 0 0 30px rgba(0, 240, 255, 0.25);
+  --shadow-neon-cyan-intense: 0 0 50px rgba(0, 240, 255, 0.4), 0 0 100px rgba(0, 240, 255, 0.1);
+
+  --shadow-neon-magenta-subtle: 0 0 15px rgba(255, 0, 110, 0.1);
+  --shadow-neon-magenta-medium: 0 0 30px rgba(255, 0, 110, 0.25);
+  --shadow-neon-magenta-intense: 0 0 50px rgba(255, 0, 110, 0.4), 0 0 100px rgba(255, 0, 110, 0.1);
+
+  --shadow-neon-lime-subtle: 0 0 15px rgba(57, 255, 20, 0.1);
+  --shadow-neon-lime-medium: 0 0 30px rgba(57, 255, 20, 0.25);
+  --shadow-neon-lime-intense: 0 0 50px rgba(57, 255, 20, 0.4), 0 0 100px rgba(57, 255, 20, 0.1);
+
+  --shadow-neon-amber-subtle: 0 0 15px rgba(255, 184, 0, 0.1);
+  --shadow-neon-amber-medium: 0 0 30px rgba(255, 184, 0, 0.25);
+  --shadow-neon-amber-intense: 0 0 50px rgba(255, 184, 0, 0.4), 0 0 100px rgba(255, 184, 0, 0.1);
+
+  --shadow-neon-violet-subtle: 0 0 15px rgba(139, 92, 246, 0.1);
+  --shadow-neon-violet-medium: 0 0 30px rgba(139, 92, 246, 0.25);
+  --shadow-neon-violet-intense: 0 0 50px rgba(139, 92, 246, 0.4), 0 0 100px rgba(139, 92, 246, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-abyss text-pearl font-jakarta selection:bg-neon-cyan/30 selection:text-pure;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image: 
+      radial-gradient(circle at 50% 50%, rgba(10, 10, 15, 1) 0%, rgba(2, 2, 3, 1) 100%),
+      linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 100% 100%, 40px 40px, 40px 40px;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-archivo text-pure tracking-tight;
+  }
+}
+
+@layer utilities {
+  .neon-text-cyan { @apply text-neon-cyan drop-shadow-[0_0_8px_rgba(0,240,255,0.5)]; }
+  .neon-text-magenta { @apply text-neon-magenta drop-shadow-[0_0_8px_rgba(255,0,110,0.5)]; }
+  .neon-text-lime { @apply text-neon-lime drop-shadow-[0_0_8px_rgba(57,255,20,0.5)]; }
+  .neon-text-amber { @apply text-neon-amber drop-shadow-[0_0_8px_rgba(255,184,0,0.5)]; }
+  .neon-text-violet { @apply text-neon-violet drop-shadow-[0_0_8px_rgba(139,92,246,0.5)]; }
+
+  .glass-panel {
+    @apply bg-onyx/40 backdrop-blur-xl border border-white/10 shadow-2xl;
+  }
+
+  .scanning-line {
+    background: linear-gradient(to bottom, transparent, rgba(0, 240, 255, 0.2), transparent);
+    height: 100px;
+    width: 100%;
+    position: absolute;
+    top: -100px;
+    left: 0;
+    pointer-events: none;
+    animation: scan 6s linear infinite;
+  }
+}
+
+@keyframes scan {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes glitch {
+  0% { clip-path: inset(80% 0 0 0); transform: translate(-2px, 2px); }
+  10% { clip-path: inset(10% 0 80% 0); transform: translate(2px, -2px); }
+  20% { clip-path: inset(80% 0 0 0); transform: translate(-2px, 2px); }
+  30% { clip-path: inset(10% 0 80% 0); transform: translate(2px, -2px); }
+  40% { clip-path: inset(50% 0 30% 0); transform: translate(-2px, 2px); }
+  50% { clip-path: inset(30% 0 50% 0); transform: translate(2px, -2px); }
+  60% { clip-path: inset(10% 0 80% 0); transform: translate(-2px, 2px); }
+  70% { clip-path: inset(80% 0 0 0); transform: translate(2px, -2px); }
+  80% { clip-path: inset(50% 0 30% 0); transform: translate(-2px, 2px); }
+  90% { clip-path: inset(30% 0 50% 0); transform: translate(2px, -2px); }
+  100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+}
+
+.animate-glitch {
+  animation: glitch 1s infinite linear alternate-reverse;
+}
