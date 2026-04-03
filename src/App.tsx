@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import CurrencyBackground from './components/CurrencyBackground';
 import BootSequence from './components/BootSequence';

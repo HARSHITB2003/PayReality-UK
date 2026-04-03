@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import TiltCard from '../TiltCard';
 
 interface HousingRealityPanelProps {
@@ -25,8 +24,7 @@ const regions = [
 const HousingRealityPanel: React.FC<HousingRealityPanelProps> = ({ salary }) => {
   const [selectedRegion, setSelectedRegion] = useState(regions[2]); // Default North West
   const ref = React.useRef(null);
-  const isInView = useInView(ref, { once: true });
-
+  
   const postTaxMonthly = (salary * 0.75) / 12; // Very simplified tax for calc
   const deposit = selectedRegion.avgPrice * 0.1;
   const monthlySavings = postTaxMonthly * 0.1;
